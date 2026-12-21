@@ -3,6 +3,12 @@
 
 All notable changes are listed here. Versions follow [Semantic Versioning](https://semver.org); before 1.0, a minor version may contain breaking changes, which are always called out.
 
+## [Unreleased]
+
+### Changed
+
+- Documentation only: README status and the specification's current state describe QoreChain v3.3.0, which adds per-block hybrid post-quantum consensus (an ML-DSA signature on every vote and proposal, block H's post-quantum precommits carried in block H+1 as `pq_last_commit`, node RPC routes `pq_commit` and `pq_keyset`). These are not the epoch checkpoints this client verifies, so `fetchCheckpoint` still fails with `REQUIRES_CHAIN_SUPPORT`; a per-block verifier is planned. Section 12 notes that the chain chose per-block signatures.
+
 ## [0.1.0] - 2026-10-27
 
 ### Added

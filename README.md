@@ -2,7 +2,7 @@
 
 A specification and reference verifiers for a post-quantum light client of QoreChain: validators sign epoch checkpoints with a separate ML-DSA-87 (FIPS 204) key, and a light client follows the checkpoint chain by verifying those signatures only.
 
-> **Requires chain support (not scheduled).** QoreChain does not produce these checkpoints today. Validator consensus keys are ed25519 and IBC uses the standard 07 client. This repository lets the design be reviewed and the verifiers be tested before any chain work is planned.
+> **Requires chain support (not scheduled).** QoreChain does not produce these checkpoints. From v3.3.0 the chain has per-block hybrid post-quantum consensus instead (see [below](#qorechain-v330-per-block-post-quantum-consensus)), which this client does not verify yet. IBC uses the standard 07 client. This repository lets the checkpoint design be reviewed and the verifiers be tested.
 
 ## Status
 
@@ -13,7 +13,8 @@ A specification and reference verifiers for a post-quantum light client of QoreC
 | Shared test vectors ([vectors](vectors/README.md)) | Generated, deterministic, passing in all three languages |
 | Checkpoint keys, checkpoint signing and storage on QoreChain | Requires chain support (not scheduled) |
 | IBC light client type, EVM and Solana verifiers | Design notes only (spec sections 14 and 15) |
-| Fetching checkpoints from a node (`fetchCheckpoint`) | Interface only; fails with `REQUIRES_CHAIN_SUPPORT` |
+| Fetching checkpoints from a node (`fetchCheckpoint`) | Interface only; still fails with `REQUIRES_CHAIN_SUPPORT` (v3.3.0 produces per-block post-quantum commits, not epoch checkpoints) |
+| Per-block hybrid post-quantum consensus on QoreChain (v3.3.0) | Live on the testnet (required from height 11,572,700); mainnet upgrade scheduled at height 4,881,500. Not verified by this client: a per-block verifier is planned |
 
 ## How it works
 
@@ -22,7 +23,13 @@ A specification and reference verifiers for a post-quantum light client of QoreC
 3. A light client accepts a checkpoint signed by more than two thirds of the power of the set its last trusted checkpoint named. Set changes are therefore always signed by the outgoing set.
 4. Two different checkpoints for one epoch, each with a quorum, are misbehaviour; the verifier returns the evidence.
 
-Per-block consensus is unchanged. Heights inside an epoch stay classical until the next checkpoint; the specification explains why this is preferred over per-block post-quantum signatures (section 12).
+In this design per-block consensus is unchanged and heights inside an epoch stay classical until the next checkpoint; the specification explains why it argued for checkpoints over per-block post-quantum signatures (section 12). The chain chose per-block signatures in v3.3.0 (next section).
+
+## QoreChain v3.3.0: per-block post-quantum consensus
+
+QoreChain v3.3.0 adds per-block hybrid post-quantum consensus. Every vote and proposal carries an ML-DSA signature next to the ed25519 one. The post-quantum precommits for block H travel in block H+1 as `pq_last_commit`, and the node RPC serves them on the `pq_commit` route, with the validators' ML-DSA keys on `pq_keyset`. On the testnet (v3.3.0 applied at height 11,529,500) these signatures are required from height 11,572,700; on mainnet the upgrade is scheduled at height 4,881,500.
+
+These are per-block commits, not the epoch checkpoints this client verifies, so `fetchCheckpoint` still fails with `REQUIRES_CHAIN_SUPPORT`. A verifier for the per-block commits is planned.
 
 Proposed signing domain, to be reserved: `qorechain-pqlc-checkpoint-v1|` (and `qorechain-pqlc-key-pop-v1|` for key registration).
 
