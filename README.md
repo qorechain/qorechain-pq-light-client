@@ -14,7 +14,7 @@ A specification and reference verifiers for a post-quantum light client of QoreC
 | Checkpoint keys, checkpoint signing and storage on QoreChain | Requires chain support (not scheduled) |
 | IBC light client type, EVM and Solana verifiers | Design notes only (spec sections 14 and 15) |
 | Fetching checkpoints from a node (`fetchCheckpoint`) | Interface only; still fails with `REQUIRES_CHAIN_SUPPORT` (v3.3.0 produces per-block post-quantum commits, not epoch checkpoints) |
-| Per-block hybrid post-quantum consensus on QoreChain (v3.3.0) | Live on the testnet (required from height 11,572,700); mainnet upgrade scheduled at height 4,881,500. Not verified by this client: a per-block verifier is planned |
+| Per-block hybrid post-quantum consensus on QoreChain (v3.3.0) | Live on the testnet (required from height 11,572,700) and on mainnet (v3.3.0 applied at height 4,881,500 on 22 December 2026; the `pq_keyset` route reports the height from which the signatures are required). Not verified by this client |
 
 ## How it works
 
@@ -27,9 +27,9 @@ In this design per-block consensus is unchanged and heights inside an epoch stay
 
 ## QoreChain v3.3.0: per-block post-quantum consensus
 
-QoreChain v3.3.0 adds per-block hybrid post-quantum consensus. Every vote and proposal carries an ML-DSA signature next to the ed25519 one. The post-quantum precommits for block H travel in block H+1 as `pq_last_commit`, and the node RPC serves them on the `pq_commit` route, with the validators' ML-DSA keys on `pq_keyset`. On the testnet (v3.3.0 applied at height 11,529,500) these signatures are required from height 11,572,700; on mainnet the upgrade is scheduled at height 4,881,500.
+QoreChain v3.3.0 adds per-block hybrid post-quantum consensus. Every vote and proposal carries an ML-DSA signature next to the ed25519 one. The post-quantum precommits for block H travel in block H+1 as `pq_last_commit`, and the node RPC serves them on the `pq_commit` route, with the validators' ML-DSA keys on `pq_keyset`. On the testnet (v3.3.0 applied at height 11,529,500) these signatures are required from height 11,572,700. Mainnet applied v3.3.0 at height 4,881,500 on 22 December 2026; `pq_keyset` reports the height from which the signatures are required there.
 
-These are per-block commits, not the epoch checkpoints this client verifies, so `fetchCheckpoint` still fails with `REQUIRES_CHAIN_SUPPORT`. A verifier for the per-block commits is planned.
+These are per-block commits, not the epoch checkpoints this client verifies, so `fetchCheckpoint` still fails with `REQUIRES_CHAIN_SUPPORT`. This client does not verify the per-block commits.
 
 Proposed signing domain, to be reserved: `qorechain-pqlc-checkpoint-v1|` (and `qorechain-pqlc-key-pop-v1|` for key registration).
 
@@ -41,7 +41,7 @@ Proposed signing domain, to be reserved: `qorechain-pqlc-checkpoint-v1|` (and `q
 | Rust | `qorechain-pq-light-client` | [rust](rust/README.md) |
 | TypeScript | `@qorechain/pq-light-client` | [ts](ts/README.md) |
 
-All three are built over the `qorechain-pqc` bindings 0.2.3 and expose the same API: `Checkpoint`, `ValidatorSet`, `SignedCheckpoint`, `TrustedState`, `encodeCheckpointSignBytes`, `verifyCheckpoint`, `detectMisbehaviour`, the encoders and decoders, and typed errors with stable codes (`INSUFFICIENT_POWER`, `BAD_SIGNATURE`, `UNKNOWN_VALIDATOR`, `SET_MISMATCH`, `TRUST_EXPIRED`, `CONFLICTING_CHECKPOINT`, ...). Install: `npm install @qorechain/pq-light-client`, `cargo add qorechain-pq-light-client`, `go get github.com/qorechain/qorechain-pq-light-client/go`.
+All three are built over the `qorechain-pqc` bindings 0.2.6 and expose the same API: `Checkpoint`, `ValidatorSet`, `SignedCheckpoint`, `TrustedState`, `encodeCheckpointSignBytes`, `verifyCheckpoint`, `detectMisbehaviour`, the encoders and decoders, and typed errors with stable codes (`INSUFFICIENT_POWER`, `BAD_SIGNATURE`, `UNKNOWN_VALIDATOR`, `SET_MISMATCH`, `TRUST_EXPIRED`, `CONFLICTING_CHECKPOINT`, ...). Install: `npm install @qorechain/pq-light-client`, `cargo add qorechain-pq-light-client`, `go get github.com/qorechain/qorechain-pq-light-client/go`.
 
 ```ts
 import { decodeSignedCheckpoint, verifyCheckpoint } from "@qorechain/pq-light-client";
@@ -57,7 +57,7 @@ Offline: follow the simulated 21-validator checkpoint chain from the shared vect
 ```bash
 mkdir pqlc && cd pqlc && npm init -y && npm pkg set type=module
 npm install @qorechain/pq-light-client
-curl -sLO https://raw.githubusercontent.com/qorechain/qorechain-pq-light-client/v0.1.0/vectors/pq-light-client-v1.json
+curl -sLO https://raw.githubusercontent.com/qorechain/qorechain-pq-light-client/v0.1.1/vectors/pq-light-client-v1.json
 ```
 
 ```js

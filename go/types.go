@@ -11,7 +11,7 @@
 package pqlightclient
 
 // Version of this module.
-const Version = "0.1.0"
+const Version = "0.1.1"
 
 // Checkpoint is what the validators sign at the end of an epoch (spec section 3).
 type Checkpoint struct {

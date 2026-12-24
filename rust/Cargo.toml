@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 [package]
 name = "qorechain-pq-light-client"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "Apache-2.0"
 authors = ["QoreChain Association"]
@@ -20,7 +20,7 @@ name = "qorechain_pq_light_client"
 path = "src/lib.rs"
 
 [dependencies]
-qorechain-pqc = "=0.2.3"
+qorechain-pqc = "=0.2.6"
 
 [dev-dependencies]
 serde_json = "=1.0.154"

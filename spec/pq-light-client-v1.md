@@ -33,9 +33,9 @@ QoreChain v3.3.0 adds **per-block hybrid post-quantum consensus**:
 - Every vote and proposal also carries an ML-DSA signature, from a validator ML-DSA key held next to the ed25519 consensus key.
 - The post-quantum precommits for block H travel in block H+1 as `pq_last_commit`.
 - The node RPC routes `pq_commit` (the post-quantum commit of a height) and `pq_keyset` (the validators' ML-DSA keys and the height from which the signatures are required).
-- On the testnet, v3.3.0 was applied at height 11,529,500 and the signatures are required from height 11,572,700. On mainnet the upgrade is scheduled at height 4,881,500.
+- On the testnet, v3.3.0 was applied at height 11,529,500 and the signatures are required from height 11,572,700. Mainnet applied v3.3.0 at height 4,881,500 on 22 December 2026; `pq_keyset` reports the height from which the signatures are required there.
 
-These are per-block commits, not the epoch checkpoints of this specification. The checkpoint format, keys and signing domain described here are not produced by the chain, so `fetchCheckpoint` in the reference verifiers still fails with `REQUIRES_CHAIN_SUPPORT`. A verifier for the per-block commits is planned; it will be specified separately.
+These are per-block commits, not the epoch checkpoints of this specification. The checkpoint format, keys and signing domain described here are not produced by the chain, so `fetchCheckpoint` in the reference verifiers still fails with `REQUIRES_CHAIN_SUPPORT`. Verifying the per-block commits is outside this specification.
 
 Everything in sections 10 and 11, and any function in the reference verifiers that would talk to a node, **requires chain support (not scheduled)**. The verifiers in this repository check the format and the rules against simulated checkpoint chains; they cannot follow a live network until the chain produces checkpoints.
 

@@ -40,4 +40,4 @@ export type { TrustedStateInit } from "./verify.js";
 export { chainCheckpointSource, fetchCheckpoint } from "./chain.js";
 export type { CheckpointSource } from "./chain.js";
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";

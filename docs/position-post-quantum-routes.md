@@ -22,7 +22,7 @@ Everything the verification relies on must keep that property: the signatures, t
 
 ## Where QoreChain stands
 
-- QoreChain validators sign consensus with ed25519 keys. From v3.3.0 every vote and proposal also carries an ML-DSA signature (per-block hybrid post-quantum consensus: live on the testnet, mainnet upgrade scheduled at height 4,881,500). The standard IBC client (07) still verifies the ed25519 signatures only, so a route over it stays classical until a light client verifies the post-quantum commits.
+- QoreChain validators sign consensus with ed25519 keys. From v3.3.0 every vote and proposal also carries an ML-DSA signature (per-block hybrid post-quantum consensus: on the testnet and, since height 4,881,500 on 22 December 2026, on mainnet; the `pq_keyset` route reports the height from which the signatures are required). The standard IBC client (07) still verifies the ed25519 signatures only, so a route over it stays classical until a light client verifies the post-quantum commits.
 - The checkpoint design in this repository would give QoreChain's side of a route post-quantum-signed state. It **requires chain support (not scheduled)**.
 - Even then, a route qualifies only if the other chain also offers post-quantum-signed state and verifies QoreChain's checkpoints in a way that keeps the property (see the specification, sections 14 and 15).
 

@@ -13,7 +13,7 @@ let next_state = verify_checkpoint(&trusted_state, &signed, now_unix_seconds)?;
 
 API: `Checkpoint`, `ValidatorSet`, `SignedCheckpoint`, `TrustedState`, `Misbehaviour`; `encode_checkpoint_sign_bytes`, `verify_checkpoint`, `detect_misbehaviour`, `new_trusted_state`, `sign_checkpoint` (simulators and tests), the encoders and decoders, `hash_validator_set`; `CheckpointSource` and `fetch_checkpoint`. Errors are `Error` with `code()` returning the stable codes shared with Go and TypeScript.
 
-Depends only on `qorechain-pqc` 0.2.3. No `unsafe`, no I/O.
+Depends only on `qorechain-pqc` 0.2.6. No `unsafe`, no I/O.
 
 ```bash
 cargo test                      # unit tests and the shared vectors

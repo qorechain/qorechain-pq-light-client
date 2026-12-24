@@ -1,6 +1,6 @@
 # qorechain-pq-light-client (Go)
 
-`github.com/qorechain/qorechain-pq-light-client/go`, package `pqlightclient`: reference verifier for QoreChain post-quantum light client checkpoints (ML-DSA-87, FIPS 204), over `github.com/qorechain/qorechain-pqc/go` v0.2.3. Specification: [spec/pq-light-client-v1.md](../spec/pq-light-client-v1.md) (draft).
+`github.com/qorechain/qorechain-pq-light-client/go`, package `pqlightclient`: reference verifier for QoreChain post-quantum light client checkpoints (ML-DSA-87, FIPS 204), over `github.com/qorechain/qorechain-pqc/go` v0.2.6. Specification: [spec/pq-light-client-v1.md](../spec/pq-light-client-v1.md) (draft).
 
 > **Requires chain support (not scheduled).** QoreChain does not produce these checkpoints; this module verifies the format and the rules against simulated chains. `FetchCheckpoint` always returns an error with code `REQUIRES_CHAIN_SUPPORT` and makes no request.
 

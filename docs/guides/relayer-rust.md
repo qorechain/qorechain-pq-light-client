@@ -11,7 +11,7 @@ How a relayer would carry QoreChain post-quantum checkpoints, with the `qorechai
 cargo add qorechain-pq-light-client
 ```
 
-It depends only on `qorechain-pqc` 0.2.3 (ML-DSA-87 and SHAKE-256), uses no `unsafe` code and does no I/O.
+It depends only on `qorechain-pqc` 0.2.6 (ML-DSA-87 and SHAKE-256), uses no `unsafe` code and does no I/O.
 
 ## The loop
 

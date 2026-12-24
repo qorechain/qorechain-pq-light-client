@@ -21,6 +21,6 @@ Format: sign_bytes = "qorechain-pqlc-checkpoint-v1|" || checkpoint encoding (ver
 - Error codes: MALFORMED, CHAIN_ID_MISMATCH, TRUST_EXPIRED, FUTURE_CHECKPOINT, NOT_NEWER, SET_MISMATCH, UNKNOWN_VALIDATOR, BAD_SIGNATURE, INSUFFICIENT_POWER, CONFLICTING_CHECKPOINT, REQUIRES_CHAIN_SUPPORT
 
 ## Packages
-- Go: github.com/qorechain/qorechain-pq-light-client/go (package pqlightclient), over github.com/qorechain/qorechain-pqc/go v0.2.3
-- Rust: crate qorechain-pq-light-client (snake_case names), over qorechain-pqc 0.2.3
-- TypeScript: @qorechain/pq-light-client (64-bit fields as bigint), over @qorechain/pqc 0.2.3
+- Go: github.com/qorechain/qorechain-pq-light-client/go (package pqlightclient), over github.com/qorechain/qorechain-pqc/go v0.2.6
+- Rust: crate qorechain-pq-light-client (snake_case names), over qorechain-pqc 0.2.6
+- TypeScript: @qorechain/pq-light-client (64-bit fields as bigint), over @qorechain/pqc 0.2.6

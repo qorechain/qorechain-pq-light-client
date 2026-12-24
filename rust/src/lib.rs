@@ -41,4 +41,4 @@ pub use types::{
 pub use verify::{detect_misbehaviour, new_trusted_state, sign_checkpoint, verify_checkpoint};
 
 /// Version of this crate.
-pub const VERSION: &str = "0.1.0";
+pub const VERSION: &str = "0.1.1";

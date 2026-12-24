@@ -3,11 +3,12 @@
 
 All notable changes are listed here. Versions follow [Semantic Versioning](https://semver.org); before 1.0, a minor version may contain breaking changes, which are always called out.
 
-## [Unreleased]
+## [0.1.1] - 2026-12-24
 
 ### Changed
 
-- Documentation only: README status and the specification's current state describe QoreChain v3.3.0, which adds per-block hybrid post-quantum consensus (an ML-DSA signature on every vote and proposal, block H's post-quantum precommits carried in block H+1 as `pq_last_commit`, node RPC routes `pq_commit` and `pq_keyset`). These are not the epoch checkpoints this client verifies, so `fetchCheckpoint` still fails with `REQUIRES_CHAIN_SUPPORT`; a per-block verifier is planned. Section 12 notes that the chain chose per-block signatures.
+- Documentation: the README status and the specification's current state describe QoreChain v3.3.0, which adds per-block hybrid post-quantum consensus (an ML-DSA signature on every vote and proposal, block H's post-quantum precommits carried in block H+1 as `pq_last_commit`, node RPC routes `pq_commit` and `pq_keyset`). It is live on the testnet and was applied on mainnet at height 4,881,500 on 22 December 2026. These are not the epoch checkpoints this client verifies, so `fetchCheckpoint` still fails with `REQUIRES_CHAIN_SUPPORT`. Section 12 notes that the chain chose per-block signatures.
+- Built over `qorechain-pqc` 0.2.6 in every language (was 0.2.3): Go `github.com/qorechain/qorechain-pqc/go` v0.2.6, Rust `qorechain-pqc` =0.2.6, TypeScript `@qorechain/pqc` 0.2.6. ML-DSA-87 verification returns false for a public key whose `t1` part is all zero in every language, and in Go also for a key whose structure is not what an honest key generation produces, as the network does (one extra verification per signature). Honest keys, signatures and the shared vectors are unchanged.
 
 ## [0.1.0] - 2026-10-27
 

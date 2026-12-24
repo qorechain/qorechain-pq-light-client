@@ -1,6 +1,6 @@
 # @qorechain/pq-light-client
 
-Reference verifier for QoreChain post-quantum light client checkpoints (ML-DSA-87, FIPS 204), over `@qorechain/pqc` 0.2.3. Works in Node.js 20.19+ and browsers. Specification: [spec/pq-light-client-v1.md](https://github.com/qorechain/qorechain-pq-light-client/blob/main/spec/pq-light-client-v1.md) (draft).
+Reference verifier for QoreChain post-quantum light client checkpoints (ML-DSA-87, FIPS 204), over `@qorechain/pqc` 0.2.6. Works in Node.js 20.19+ and browsers. Specification: [spec/pq-light-client-v1.md](https://github.com/qorechain/qorechain-pq-light-client/blob/main/spec/pq-light-client-v1.md) (draft).
 
 > **Requires chain support (not scheduled).** QoreChain does not produce these checkpoints; this package verifies the format and the rules against simulated chains. `fetchCheckpoint` always rejects with `REQUIRES_CHAIN_SUPPORT` and makes no request.
 
